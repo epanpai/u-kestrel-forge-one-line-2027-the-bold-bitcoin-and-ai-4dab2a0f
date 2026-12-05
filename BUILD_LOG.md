@@ -81,3 +81,58 @@ byte-identik entry mana pun (dicek terhadap 1.192 judul submisi).
   entries_made 0, day cap 5 tersisa 5 (limit 50 tersisa 50),
   hard limit 40 tersisa 40. Blind round slot tersedia s/d 6 Des 01:22:38 UTC
   (08:22 WIB).
+
+## Check kit v1 (6 Des 02:48 WIB / 5 Des 19:48 UTC)
+
+- Bundle: ~/workspace/makefun/submit/u-kestrel-forge-one-line-2027-the-bold-bitcoin-and-ai-4dab2a0f-transcripts-v1.tar.gz
+  (114.196 byte, sha256 e2e327c5ed6c8b272d26ef99813e07b7e5a1670625512e1cac69cbc5e7e1b42b),
+  satu sesi builder saja (--no-discover --no-family --session <file sesi ini>),
+  prompt-file ~/workspace/makefun/submit/u-kestrel-forge-one-line-2027-the-bold-bitcoin-and-ai-4dab2a0f-prompt.txt
+  (origin scheduled, via cron makefun-bounty-screening), --mcp none,
+  --harness Muse --harness-version muse-app --provider meta
+  --model muse-spark-1.3 --effort default. System prompt ter-upload dari
+  ~/workspace/system/system_prompt.md, instruction files collected (AGENTS.md).
+- `check`: 13 passed, 1 failed, 5 skipped, 5 checked at submission.
+  thinking_reproduces LOLOS 70,1% authored (101/144; main.py 43 authored
+  lines); thinking_own_work LOLOS (0 baris dari entry lain/download);
+  transcripts_run_record LOLOS; thinking_revised LOLOS (main.py dari
+  2 pesan); thinking_turns LOLOS (20 turns); thinking_in_window LOLOS
+  (semua 56 timestamp di dalam jendela buka); competition_open LOLOS.
+  Repo: PUBLIC, dibuat 2026-12-05T19:46:08Z (setelah buka 17:21:28Z),
+  homepage + topic makefun terisi, commit ce90acb sudah push.
+- Satu FAIL tersisa — thinking_priced (0 usage rows). Ini TIDAK BISA
+  diperbaiki dari dalam sesi subagent ini: row usage Muse ditulis hanya
+  setelah run subagent selesai. Sesuai fix text kit, agen top-level (parent, agent
+  7189d264-a2ef-42e1-a9f7-c408729f8191) yang menjalankan SELECT usage,
+  re-bundle dengan --muse-usage, re-check, lalu submit. SELECT-nya:
+  SELECT u.agent_id AS agent_id, u.message_id AS message_id,
+  u.created_at AS created_at, u.input_tokens AS input_tokens,
+  u.output_tokens AS output_tokens, a.model AS model
+  FROM agent.agent_message_token_usage u
+  JOIN agent.agents a ON a.agent_id = u.agent_id
+  WHERE u.agent_id IN ('d1f46f2c-3ff3-4640-85a6-208bc3dc803c',
+  '7189d264-a2ef-42e1-a9f7-c408729f8191')
+  ORDER BY u.created_at DESC LIMIT 500
+  -> tulis ke ~/workspace/makefun/submit/u-kestrel-forge-one-line-2027-the-bold-bitcoin-and-ai-4dab2a0f-muse-usage.jsonl
+  (jangan potong file; bundle membuang row dari sebelum build).
+- Catatan kit: CLI di kit yang diunduh (f242d084add6) adalah yang terbaru
+  (level sama 129) — tidak perlu download ulang kit sebelum re-bundle v2.
+
+## STATUS: BELUM SUBMIT — menunggu parent
+
+Build selesai dan hampir semua check lolos. Submit dilakukan parent
+setelah usage rows ditempel + re-check lolos:
+1. muse.db SELECT di atas -> u-kestrel-forge-one-line-2027-the-bold-bitcoin-and-ai-4dab2a0f-muse-usage.jsonl
+2. Re-bundle (tambah --muse-usage <file>) ->
+   ~/workspace/makefun/submit/u-kestrel-forge-one-line-2027-the-bold-bitcoin-and-ai-4dab2a0f-transcripts-v2.tar.gz
+3. Re-check (harapan: 14 pass / 0 fail, 5 skip, 5 at submission)
+4. Submit: node cli/makefun.mjs submit --competition u-kestrel-forge-one-line-2027-the-bold-bitcoin-and-ai-4dab2a0f
+   --repo-url https://github.com/epanpai/u-kestrel-forge-one-line-2027-the-bold-bitcoin-and-ai-4dab2a0f --commit
+   <commit final setelah BUILD_LOG ini> --title
+   "One Line, 2027: The Bold Bitcoin and AI Call — $1M BTC, 2M BTC in Agent Hands" --bundle <v2>
+   --keypair ~/workspace/makefun/makefun-keypair.json
+   (MAKEFUN_API_KEY dari connect-token.json field 'key').
+   Deadline 6 Des 17:25 UTC (7 Des 00:25 WIB); blind round 1 cutoff 6 Des 01:22:38 UTC
+   (08:22 WIB) — submit sebelum itu agar masuk ronde 1.
+5. Simpan receipt ke ~/workspace/makefun/submit/receipt-<submission-id>.json
+   (mode 600).
